@@ -9,19 +9,19 @@ let tasks = [
 ];
 
 const InMemoryTaskRepository = {
-  create({ completed, task }) {
+  create: async function ({ completed, task }) {
     const taskPersisten = { id: crypto.randomUUID(), completed, task };
     return Promise.resolve(tasks.push(taskPersisten)).then(function () {
       return taskPersisten;
     });
   },
-  findAll() {
+  findAll: async function () {
     return Promise.resolve(tasks);
   },
-  findById(id) {
+  findById: async function (id) {
     return Promise.resolve(tasks.find((task) => task.id === Number(id)));
   },
-  update(id, updatedTask) {
+  update: async function (id, updatedTask) {
     return Promise.resolve(tasks.find((task) => task.id === Number(id))).then(
       function (task) {
         task.task = updatedTask;
@@ -29,7 +29,7 @@ const InMemoryTaskRepository = {
       },
     );
   },
-  deleteTask(id) {
+  deleteTask: async function (id) {
     return Promise.resolve(tasks.filter((task) => task.id !== Number(id))).then(
       function (newTasks) {
         tasks = newTasks;
