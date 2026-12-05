@@ -1,16 +1,16 @@
 const crypto = require("node:crypto");
 
 let tasks = [
-  { id: crypto.randomUUID(), completed: false, task: "Tarefa 1" },
-  { id: crypto.randomUUID(), completed: true, task: "Tarefa 2" },
-  { id: crypto.randomUUID(), completed: false, task: "Tarefa 3" },
-  { id: crypto.randomUUID(), completed: true, task: "Tarefa 4" },
-  { id: crypto.randomUUID(), completed: true, task: "Tarefa 5" },
+  { id: crypto.randomUUID(), task: "Tarefa 1", completed: false },
+  { id: crypto.randomUUID(), task: "Tarefa 2", completed: true },
+  { id: crypto.randomUUID(), task: "Tarefa 3", completed: false },
+  { id: crypto.randomUUID(), task: "Tarefa 4", completed: true },
+  { id: crypto.randomUUID(), task: "Tarefa 5", completed: true },
 ];
 
 const InMemoryTaskRepository = {
-  create: async function ({ completed, task }) {
-    const taskPersisten = { id: crypto.randomUUID(), completed, task };
+  create: async function ({ task, completed }) {
+    const taskPersisten = { id: crypto.randomUUID(), task, completed };
     return Promise.resolve(tasks.push(taskPersisten)).then(function () {
       return taskPersisten;
     });
