@@ -2,7 +2,7 @@ function CreateTaskService(repository) {
   const _repository = repository;
   return {
     execute(task) {
-      const newTask = { completed: false, task };
+      const newTask = { task, completed: false };
       return _repository.create(newTask).then(function (task) {
         return task;
       });
