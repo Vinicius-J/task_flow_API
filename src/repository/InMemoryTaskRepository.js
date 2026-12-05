@@ -19,10 +19,10 @@ const InMemoryTaskRepository = {
     return Promise.resolve(tasks);
   },
   findById: async function (id) {
-    return Promise.resolve(tasks.find((task) => task.id === Number(id)));
+    return Promise.resolve(tasks.find((task) => task.id === String(id)));
   },
   update: async function (id, updatedTask) {
-    return Promise.resolve(tasks.find((task) => task.id === Number(id))).then(
+    return Promise.resolve(tasks.find((task) => task.id === String(id))).then(
       function (task) {
         task.task = updatedTask;
         return task;
@@ -30,7 +30,7 @@ const InMemoryTaskRepository = {
     );
   },
   deleteTask: async function (id) {
-    return Promise.resolve(tasks.filter((task) => task.id !== Number(id))).then(
+    return Promise.resolve(tasks.filter((task) => task.id !== String(id))).then(
       function (newTasks) {
         tasks = newTasks;
       },
