@@ -1,4 +1,4 @@
-const InMemoryTaskRepository = require("../data/InMemoryTaskRepository.js");
+const InMemoryTaskRepository = require("../repository/InMemoryTaskRepository.js");
 const DeleteTaskService = require("../services/DeleteTaskService.js");
 
 function makeDeleteTaskService() {
