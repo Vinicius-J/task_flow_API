@@ -353,14 +353,14 @@ O desenvolvimento do Task Flow é dividido em Sprints.
 
 ### Sprint 4 — Node.js HTTP
 
-- [ ] Trabalhar diretamente com o módulo `http`
-- [ ] Criar servidor HTTP sem Express
-- [ ] Implementar roteamento
-- [ ] Trabalhar manualmente com Request / Response
-- [ ] Processar JSON
-- [ ] Trabalhar com Headers
-- [ ] Trabalhar com Status Codes
-- [ ] Entender o funcionamento interno de uma API HTTP
+- [x] Trabalhar diretamente com o módulo `http`
+- [x] Criar servidor HTTP sem Express
+- [x] Implementar roteamento
+- [x] Trabalhar manualmente com Request / Response
+- [x] Processar JSON
+- [x] Trabalhar com Headers
+- [x] Trabalhar com Status Codes
+- [x] Entender o funcionamento interno de uma API HTTP
 
 ### Sprint 5+ — Persistência
 
