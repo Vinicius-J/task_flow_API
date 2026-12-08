@@ -8,34 +8,42 @@ let tasks = [
   { id: crypto.randomUUID(), task: "Tarefa 5", completed: true },
 ];
 
-const InMemoryTaskRepository = {
-  create: async function ({ task, completed }) {
-    const taskPersisten = { id: crypto.randomUUID(), task, completed };
-    return Promise.resolve(tasks.push(taskPersisten)).then(function () {
-      return taskPersisten;
-    });
-  },
-  findAll: async function () {
-    return Promise.resolve(tasks);
-  },
-  findById: async function (id) {
-    return Promise.resolve(tasks.find((task) => task.id === String(id)));
-  },
-  update: async function (id, updatedTask) {
-    return Promise.resolve(tasks.find((task) => task.id === String(id))).then(
-      function (task) {
+function InMemoryTaskRepository(initialTasks = tasks) {
+  let tasksInMemory = initialTasks.map((task) => ({ ...task }));
+
+  return {
+    create: async function ({ task, completed }) {
+      const taskPersisten = { id: crypto.randomUUID(), task, completed };
+      return Promise.resolve(tasksInMemory.push(taskPersisten)).then(
+        function () {
+          return taskPersisten;
+        },
+      );
+    },
+    findAll: async function () {
+      return Promise.resolve(tasksInMemory);
+    },
+    findById: async function (id) {
+      return Promise.resolve(
+        tasksInMemory.find((task) => task.id === String(id)),
+      );
+    },
+    update: async function (id, updatedTask) {
+      return Promise.resolve(
+        tasksInMemory.find((task) => task.id === String(id)),
+      ).then(function (task) {
         task.task = updatedTask;
         return task;
-      },
-    );
-  },
-  deleteTask: async function (id) {
-    return Promise.resolve(tasks.filter((task) => task.id !== String(id))).then(
-      function (newTasks) {
-        tasks = newTasks;
-      },
-    );
-  },
-};
+      });
+    },
+    deleteTask: async function (id) {
+      return Promise.resolve(
+        tasksInMemory.filter((task) => task.id !== String(id)),
+      ).then(function (newTasks) {
+        tasksInMemory = newTasks;
+      });
+    },
+  };
+}
 
 module.exports = InMemoryTaskRepository;
