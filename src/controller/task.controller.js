@@ -73,26 +73,36 @@ function TaskController() {
         });
     },
     update(req, res, id) {
-      getRequestBody(req).then(function (body) {
-        const useCase = makeUpdateTaskService();
+      getRequestBody(req)
+        .then(function (body) {
+          const { updatedTask } = body;
 
-        useCase
-          .execute(id, updatedTask)
-          .then(function (task) {
-            res.writeHead(200, {
-              "Content-Type": "application/json",
+          const useCase = makeUpdateTaskService();
+
+          useCase
+            .execute(id, updatedTask)
+            .then(function (task) {
+              res.writeHead(200, {
+                "Content-Type": "application/json",
+              });
+
+              res.end(JSON.stringify(task));
+            })
+            .catch(function (err) {
+              res.writeHead(404, {
+                "Content-Type": "application/json",
+              });
+
+              res.end(JSON.stringify({ message: err.message }));
             });
-
-            res.end(JSON.stringify(task));
-          })
-          .catch(function (err) {
-            res.writeHead(404, {
-              "Content-Type": "application/json",
-            });
-
-            res.end(JSON.stringify({ message: err.message }));
+        })
+        .catch(function (err) {
+          res.writeHead(404, {
+            "Content-Type": "application/json",
           });
-      });
+
+          res.end(JSON.stringify({ message: err.message }));
+        });
     },
     deleteTask(req, res, id) {
       const useCase = makeDeleteTaskService();
