@@ -32,7 +32,7 @@ describe("CreateTaskService", async () => {
 
     const service = CreateTaskService(repositoryMock);
 
-    await service.execute("Study Node.js");
+    const result = await service.execute("Task 1");
 
     assert.equal(callCount, 1);
 
