@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { describe, test, mock } = require("node:test");
+const { describe, test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const InMemoryTaskRepository = require("../../../src/repository/InMemoryTaskRepository");
@@ -90,30 +90,30 @@ describe("InMemoryTaskRepository", () => {
   });
 
   test("should delete task without affecting other tasks", async () => {
-    const mockTask = [
+    const tasks = [
       { id: "task-1", task: "Task 1", completed: false },
       { id: "task-2", task: "Task 2", completed: true },
     ];
 
-    const repository = InMemoryTaskRepository(mockTask);
+    const repository = InMemoryTaskRepository(tasks);
 
     await repository.deleteTask("task-1");
 
     assert.equal(await repository.findById("task-1"), undefined);
 
-    assert.deepEqual(await repository.findAll(), [mockTask[1]]);
+    assert.deepEqual(await repository.findAll(), [tasks[1]]);
   });
 
   test("should ignore delete task when deleting a non-existem task", async () => {
-    const mockTask = [
+    const tasks = [
       { id: "task-1", task: "Task 1", completed: false },
       { id: "task-2", task: "Task 2", completed: true },
     ];
 
-    const repository = InMemoryTaskRepository(mockTask);
-    assert.deepEqual(await repository.deleteTask("nonexistentid"), mockTask);
+    const repository = InMemoryTaskRepository(tasks);
+    assert.deepEqual(await repository.deleteTask("nonexistentid"), tasks);
 
     const allTasks = await repository.findAll();
-    assert.deepEqual(allTasks, mockTask);
+    assert.deepEqual(allTasks, tasks);
   });
 });
