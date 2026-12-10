@@ -7,7 +7,7 @@ function UpdateTaskService(repository) {
       }
 
       if (!updatedTask || typeof updatedTask !== "string") {
-        throw new Error("Task is required");
+        throw new Error("Task is invalid");
       }
 
       return _repository.findById(id).then(function (task) {
