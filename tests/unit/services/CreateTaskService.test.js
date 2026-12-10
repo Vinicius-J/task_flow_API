@@ -5,11 +5,11 @@ const CreateTaskService = require("../../../src/services/CreateTaskService");
 
 describe("CreateTaskService", async () => {
   test("should create a correctly task", async () => {
-    const repositoryMock = {
+    const repository = {
       create: async (newTask) => newTask,
     };
 
-    const service = CreateTaskService(repositoryMock);
+    const service = CreateTaskService(repository);
 
     const result = await service.execute("Task 1");
 
@@ -21,7 +21,7 @@ describe("CreateTaskService", async () => {
     let receivedTask;
     let callCount = 0;
 
-    const repositoryMock = {
+    const repository = {
       create: async (newTask) => {
         receivedTask = newTask;
         callCount++;
@@ -30,7 +30,7 @@ describe("CreateTaskService", async () => {
       },
     };
 
-    const service = CreateTaskService(repositoryMock);
+    const service = CreateTaskService(repository);
 
     const result = await service.execute("Task 1");
 
