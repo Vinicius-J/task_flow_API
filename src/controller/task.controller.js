@@ -104,16 +104,16 @@ function TaskController() {
           res.end(JSON.stringify({ message: err.message }));
         });
     },
-    deleteTask(req, res, id) {
+    delete(req, res, id) {
       const useCase = makeDeleteTaskService();
       useCase
         .execute(id)
-        .then(function () {
-          res.writeHead(204, {
+        .then(function (tasks) {
+          res.writeHead(200, {
             "Content-Type": "application/json",
           });
 
-          res.end();
+          res.end(JSON.stringify(tasks));
         })
         .catch(function (err) {
           res.writeHead(404, {

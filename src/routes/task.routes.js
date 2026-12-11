@@ -35,7 +35,7 @@ function taskRoutes(req, res) {
   if (method === "DELETE" && pathname.startsWith("/tasks/")) {
     const id = pathname.split("/")[2];
 
-    taskController.deleteTask(req, res, id);
+    taskController.delete(req, res, id);
     return true;
   }
 }
