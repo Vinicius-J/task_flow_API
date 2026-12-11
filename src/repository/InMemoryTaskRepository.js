@@ -26,7 +26,7 @@ function InMemoryTaskRepository(initialTasks = []) {
         },
       );
     },
-    deleteTask: async function (id) {
+    delete: async function (id) {
       return Promise.resolve(
         tasks.filter((task) => task.id !== String(id)),
       ).then(function (newTasks) {
