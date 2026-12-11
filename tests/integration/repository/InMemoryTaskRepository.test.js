@@ -97,7 +97,7 @@ describe("InMemoryTaskRepository", () => {
 
     const repository = InMemoryTaskRepository(tasks);
 
-    await repository.deleteTask("task-1");
+    await repository.delete("task-1");
 
     assert.equal(await repository.findById("task-1"), undefined);
 
@@ -111,7 +111,7 @@ describe("InMemoryTaskRepository", () => {
     ];
 
     const repository = InMemoryTaskRepository(tasks);
-    assert.deepEqual(await repository.deleteTask("nonexistentid"), tasks);
+    assert.deepEqual(await repository.delete("nonexistentid"), tasks);
 
     const allTasks = await repository.findAll();
     assert.deepEqual(allTasks, tasks);
