@@ -1,16 +1,15 @@
 function getRequestBody(req) {
   return new Promise(function (resolve, reject) {
-    let body = "";
+    const chunks = [];
 
     req.on("data", function (chunk) {
-      body += chunk;
+      chunks.push(chunk);
     });
 
     req.on("end", function () {
       try {
-        const parsedBody = JSON.parse(body);
-
-        resolve(parsedBody);
+        const body = Buffer.concat(chunks).toString("utf8");
+        resolve(JSON.parse(body));
       } catch (error) {
         reject(error);
       }
